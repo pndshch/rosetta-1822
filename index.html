@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ロゼッタ 1822 — Rosetta 1822</title>
+<meta name="description" content="1822年9月14日、シャンポリオンがヒエログリフを解読した瞬間を3分で追体験する。プトレマイオスとクレオパトラのカルトゥーシュを解け。">
+<meta property="og:title" content="ロゼッタ 1822">
+<meta property="og:description" content="シャンポリオン、ヒエログリフを解く。3分の史実体験。">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow:hidden;height:100%;width:100%}
+body{
+  background:radial-gradient(ellipse at top,#3b2814 0%,#1a0e07 70%);
+  color:#f3e3b8;
+  font-family:'Hiragino Mincho ProN','Yu Mincho',serif;
+  user-select:none;-webkit-user-select:none;
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* — global containers — */
+#stage{
+  position:relative;
+  width:min(100vw,540px);
+  height:100vh;max-height:100vh;
+  display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,12px) 16px env(safe-area-inset-bottom,16px);
+}
+.scene{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  padding:max(env(safe-area-inset-top,0px),24px) 18px max(env(safe-area-inset-bottom,0px),24px);
+  animation:fade .35s ease;
+  overflow:hidden;
+}
+.scene.on{display:flex}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* — language switch — */
+.lang{
+  position:absolute;top:max(env(safe-area-inset-top,0px),10px);right:14px;
+  display:flex;gap:2px;background:rgba(20,12,6,.7);border:1px solid #6b4a26;
+  border-radius:6px;padding:2px;z-index:50;
+}
+.lang button{
+  background:none;border:none;color:#a78b58;font-size:11px;font-weight:700;
+  letter-spacing:.5px;padding:4px 9px;border-radius:4px;cursor:pointer;
+  font-family:inherit;
+}
+.lang button.on{background:#d4af37;color:#1a0e07}
+
+/* — title scene — */
+#title{justify-content:center;align-items:center;text-align:center}
+.t-year{
+  font-size:13px;letter-spacing:6px;color:#a78b58;margin-bottom:18px;
+  font-family:'Cinzel',serif;font-weight:600;
+}
+.t-stone{
+  width:140px;height:170px;margin:0 auto 22px;position:relative;
+  background:linear-gradient(135deg,#3a3530 0%,#1a1612 100%);
+  border-radius:6px 6px 14px 14px;
+  box-shadow:inset 0 4px 14px rgba(0,0,0,.5),0 8px 26px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.t-stone::before{
+  content:"";position:absolute;inset:6px;
+  background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(212,175,55,.08) 12px 13px);
+  border-radius:4px 4px 12px 12px;
+}
+.t-stone::after{
+  content:"𓇳 𓊪 𓏏 𓍯 𓃭 𓅓 𓇌 𓋴";
+  position:absolute;top:14px;left:0;right:0;text-align:center;
+  font-size:18px;color:#d4af37;letter-spacing:2px;line-height:1.6;
+  text-shadow:0 0 8px rgba(212,175,55,.4);
+}
+.t-title{
+  font-size:42px;font-weight:900;letter-spacing:-.5px;
+  color:#f3e3b8;margin-bottom:8px;line-height:1.05;
+  text-shadow:0 2px 12px rgba(212,175,55,.3);
+}
+.t-sub{
+  font-size:13px;color:#c19a5b;margin-bottom:32px;line-height:1.6;
+  letter-spacing:.5px;
+}
+.t-emph{color:#d4af37;font-weight:700}
+.t-btn{
+  background:linear-gradient(135deg,#d4af37 0%,#a07820 100%);
+  color:#1a0e07;border:none;padding:14px 32px;border-radius:30px;
+  font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;
+  font-family:inherit;
+  box-shadow:0 6px 20px rgba(212,175,55,.35);
+  transition:transform .15s;
+}
+.t-btn:active{transform:scale(.96)}
+.t-credit{
+  position:absolute;bottom:18px;left:0;right:0;text-align:center;
+  font-size:10px;color:#6b4a26;letter-spacing:1.5px;
+}
+
+/* — intro / cutscene — */
+.cut-head{
+  font-size:11px;letter-spacing:4px;color:#a78b58;
+  font-family:'Cinzel',serif;font-weight:600;margin-bottom:10px;
+  text-align:center;
+}
+.cut-title{
+  font-size:24px;font-weight:800;color:#f3e3b8;text-align:center;
+  margin-bottom:18px;line-height:1.25;
+}
+.cut-body{
+  font-size:14px;line-height:1.85;color:#e6d4a0;
+  margin-bottom:18px;text-align:left;
+}
+.cut-body strong{color:#d4af37;font-weight:700}
+.cut-body em{font-style:normal;color:#f3e3b8;font-weight:600}
+.cut-img{
+  margin:6px auto 16px;text-align:center;
+  font-size:32px;letter-spacing:6px;color:#d4af37;
+  text-shadow:0 0 12px rgba(212,175,55,.4);
+  line-height:1.3;
+}
+.cut-foot{margin-top:auto;display:flex;justify-content:center;padding-top:10px}
+
+/* — stage UI — */
+.stg-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;letter-spacing:2px;color:#a78b58;
+  font-family:'Cinzel',serif;font-weight:600;
+  margin-bottom:12px;flex-shrink:0;
+}
+.stg-prog{display:flex;gap:4px}
+.stg-prog span{width:18px;height:3px;border-radius:2px;background:#3a2814}
+.stg-prog span.done{background:#d4af37;box-shadow:0 0 6px rgba(212,175,55,.6)}
+.stg-prog span.now{background:#a78b58}
+
+.stg-greek{
+  text-align:center;font-size:22px;font-weight:600;
+  color:#f3e3b8;letter-spacing:6px;margin-bottom:2px;
+  font-family:'Cinzel',serif;
+  text-shadow:0 0 8px rgba(212,175,55,.2);
+}
+.stg-roman{
+  text-align:center;font-size:11px;letter-spacing:3px;color:#a78b58;
+  margin-bottom:18px;
+}
+
+/* — cartouche — */
+.cart-wrap{
+  display:flex;justify-content:center;margin-bottom:22px;
+}
+.cart{
+  position:relative;
+  background:linear-gradient(135deg,#f3e3b8 0%,#d8c08a 100%);
+  padding:14px 22px;border-radius:60px;
+  box-shadow:0 0 0 3px #d4af37,0 0 0 4px #8b6914,0 8px 20px rgba(0,0,0,.4),
+             inset 0 2px 6px rgba(255,255,255,.4);
+  display:flex;align-items:center;gap:6px;
+  min-height:74px;
+}
+.cart::before,.cart::after{
+  content:"";position:absolute;top:50%;width:14px;height:42px;
+  border-radius:3px;background:linear-gradient(180deg,#d4af37,#8b6914);
+  box-shadow:0 0 0 1.5px #5a4010 inset;
+  transform:translateY(-50%);
+}
+.cart::before{left:-9px}
+.cart::after{right:-9px}
+.cart.celebrate{animation:celebrate .8s ease}
+@keyframes celebrate{
+  0%,100%{transform:scale(1)}
+  20%{transform:scale(1.05);box-shadow:0 0 0 3px #ffd700,0 0 30px rgba(255,215,0,.8)}
+  60%{transform:scale(.99)}
+}
+
+.slot{
+  width:38px;height:54px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-bottom:2px dashed #8b6914;
+  position:relative;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.slot.target{
+  background:rgba(212,175,55,.18);
+  border-bottom-color:#d4af37;
+  border-bottom-style:solid;
+}
+.slot.shake{animation:shake .3s}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  75%{transform:translateX(4px)}
+}
+.slot-label{
+  position:absolute;top:-14px;font-size:10px;font-weight:800;
+  color:#3a2517;letter-spacing:1px;font-family:'Cinzel',serif;
+}
+.slot-glyph{
+  font-size:30px;color:#3a2517;line-height:1;
+}
+.slot.locked{border-bottom-style:solid;border-bottom-color:#8b6914}
+.slot.known .slot-label{color:#d4af37;text-shadow:0 0 4px rgba(212,175,55,.5)}
+.slot.known{
+  background:rgba(212,175,55,.12);
+  border-bottom-color:#d4af37;
+  border-bottom-style:solid;
+}
+
+/* — tiles tray — */
+.tray-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.tray-hint{
+  text-align:center;font-size:12px;color:#a78b58;
+  margin-bottom:10px;line-height:1.5;min-height:32px;
+}
+.tray-hint b{color:#d4af37;font-weight:700}
+.tray{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));
+  gap:8px;padding:14px 8px;
+  background:rgba(20,12,6,.5);border-radius:14px;
+  border:1px solid #3a2814;
+  margin-bottom:8px;
+}
+.tile{
+  aspect-ratio:1;
+  background:linear-gradient(135deg,#f3e3b8 0%,#c19a5b 100%);
+  border:none;
+  border-radius:8px;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:30px;color:#3a2517;line-height:1;
+  box-shadow:0 3px 0 #8b6914,0 4px 8px rgba(0,0,0,.3);
+  transition:all .15s;
+  padding:0;
+}
+.tile:active,.tile.picked{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 #8b6914,0 2px 4px rgba(0,0,0,.3);
+}
+.tile.picked{
+  background:linear-gradient(135deg,#ffd700 0%,#d4af37 100%);
+  box-shadow:0 0 0 2px #d4af37,0 0 14px rgba(255,215,0,.6);
+}
+.tile.placed{
+  visibility:hidden;
+}
+
+.stg-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:#6b4a26;letter-spacing:1px;
+  margin-top:6px;flex-shrink:0;
+}
+.stg-foot button{
+  background:none;border:1px solid #3a2814;color:#a78b58;
+  padding:6px 14px;border-radius:14px;font-size:11px;cursor:pointer;
+  font-family:inherit;letter-spacing:1px;
+}
+.stg-foot button:active{background:#3a2814}
+
+/* — eureka scene — */
+#eureka{justify-content:center;align-items:center;text-align:center}
+.eu-glow{
+  position:absolute;inset:-50%;
+  background:radial-gradient(circle,rgba(255,215,0,.18) 0%,transparent 60%);
+  animation:pulse 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes pulse{
+  0%,100%{opacity:.6;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.1)}
+}
+.eu-date{
+  font-size:11px;letter-spacing:5px;color:#a78b58;
+  font-family:'Cinzel',serif;font-weight:600;margin-bottom:14px;
+}
+.eu-quote{
+  font-size:30px;font-weight:900;color:#d4af37;
+  line-height:1.15;margin-bottom:14px;font-style:italic;
+  text-shadow:0 0 16px rgba(212,175,55,.5);
+  letter-spacing:-.5px;
+}
+.eu-trans{
+  font-size:14px;color:#f3e3b8;margin-bottom:24px;
+  letter-spacing:1px;
+}
+.eu-figure{
+  font-size:64px;margin-bottom:18px;line-height:1;
+  animation:run 1.6s ease infinite;
+}
+@keyframes run{
+  0%,100%{transform:translateX(-30px) rotate(-4deg)}
+  50%{transform:translateX(30px) rotate(4deg)}
+}
+.eu-figure.fallen{animation:fall 1.2s ease forwards}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0)}
+  60%{transform:translateY(0) rotate(85deg)}
+  100%{transform:translateY(20px) rotate(85deg)}
+}
+.eu-body{
+  font-size:13px;line-height:1.8;color:#c19a5b;
+  margin:0 8px 22px;text-align:left;
+  background:rgba(20,12,6,.4);border-left:3px solid #d4af37;
+  padding:14px 16px;border-radius:0 8px 8px 0;
+}
+.eu-body strong{color:#f3e3b8;font-weight:700}
+
+/* — credits — */
+#credits{justify-content:center;align-items:center;text-align:center}
+.cr-title{font-size:24px;font-weight:800;color:#d4af37;margin-bottom:8px}
+.cr-sub{font-size:12px;color:#a78b58;margin-bottom:22px;letter-spacing:2px}
+.cr-fact{
+  font-size:13px;line-height:1.85;color:#e6d4a0;
+  margin:0 6px 22px;text-align:left;
+  background:rgba(20,12,6,.4);padding:14px 16px;
+  border-radius:8px;border:1px solid #3a2814;
+}
+.cr-fact b{color:#d4af37}
+.cr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cr-actions button,.cr-actions a{
+  background:linear-gradient(135deg,#d4af37 0%,#a07820 100%);
+  color:#1a0e07;border:none;padding:11px 22px;border-radius:24px;
+  font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer;
+  font-family:inherit;text-decoration:none;display:inline-block;
+}
+.cr-actions a.ghost{background:none;color:#a78b58;border:1px solid #3a2814}
+
+/* — narrow phones — */
+@media (max-height:680px){
+  .t-title{font-size:34px}
+  .t-stone{width:110px;height:135px}
+  .t-stone::after{font-size:14px}
+  .cut-body{font-size:13px;line-height:1.7}
+  .stg-greek{font-size:18px}
+  .slot{width:34px;height:48px}
+  .slot-glyph{font-size:26px}
+  .tile{font-size:26px}
+  .eu-quote{font-size:24px}
+  .eu-figure{font-size:54px}
+}
+@media (max-height:580px){
+  .cut-body{font-size:12px;line-height:1.55}
+  .t-title{font-size:28px}
+  .t-stone{display:none}
+  .stg-head{margin-bottom:8px}
+  .cart-wrap{margin-bottom:14px}
+  .stg-roman{margin-bottom:10px}
+  .tray{padding:8px 6px}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<div class="lang">
+  <button id="lJa" class="on">JA</button>
+  <button id="lEn">EN</button>
+</div>
+
+<!-- Title -->
+<section id="title" class="scene on">
+  <div class="t-year" data-i18n="tYear">SEPTEMBER 14 · 1822 · PARIS</div>
+  <div class="t-stone" aria-hidden="true"></div>
+  <h1 class="t-title" data-i18n="tTitle">ロゼッタ 1822</h1>
+  <div class="t-sub" data-i18n="tSub">シャンポリオンが<span class="t-emph">ヒエログリフ</span>を解読した、その瞬間を追体験する。<br>3分。</div>
+  <button class="t-btn" id="bStart" data-i18n="tStart">▶ はじめる</button>
+  <div class="t-credit" data-i18n="tCredit">PINDA LAB · WORLD HISTORY</div>
+</section>
+
+<!-- Intro -->
+<section id="intro" class="scene">
+  <div class="cut-head" data-i18n="iHead">PARIS · 14 SEP 1822</div>
+  <h2 class="cut-title" data-i18n="iTitle">14年、解けない石</h2>
+  <div class="cut-img" aria-hidden="true">𓊪 𓏏 𓍯 𓃭 𓅓 𓇌 𓋴</div>
+  <p class="cut-body" data-i18n="iBody">1799年、ナポレオンの兵士が<strong>ナイルの河口</strong>で割れた石を掘り出した。同じ文章が3つの文字で書かれていた——<strong>ギリシア文字、デモティック、そしてヒエログリフ</strong>。<br><br>誰もヒエログリフを<strong>2000年</strong>読めずにいた。みな思い込んでいた——「絵文字だ。象徴だ。意味だけ持つ」。<br><br>あなたは31歳の<em>ジャン＝フランソワ・シャンポリオン</em>。コプト語、アラビア語、ペルシア語を操る。手元には<strong>ロゼッタ・ストーン</strong>の写しと、フィラエ島の<strong>オベリスク</strong>の写し。<br><br>ギリシア文字の<strong>「プトレマイオス」</strong>と、ヒエログリフの<strong>カルトゥーシュ</strong>(王名を囲む楕円)が、たぶん同じ名前を指している——もし、ヒエログリフが<em>音</em>を表すなら。</p>
+  <div class="cut-foot"><button class="t-btn" id="bIntroNext" data-i18n="iNext">▶ カルトゥーシュを開く</button></div>
+</section>
+
+<!-- Stage 1 -->
+<section id="stage1" class="scene">
+  <div class="stg-head">
+    <span data-i18n="s1Head">CARTOUCHE I · ΠΤΟΛΕΜΑΙΟΣ</span>
+    <span class="stg-prog"><span class="now"></span><span></span><span></span></span>
+  </div>
+  <div class="stg-greek">ΠΤΟΛΜΥΣ</div>
+  <div class="stg-roman" data-i18n="s1Roman">P · T · O · L · M · Y · S — ギリシア語「プトレマイオス」</div>
+  <div class="cart-wrap">
+    <div class="cart" id="cart1"></div>
+  </div>
+  <div class="tray-wrap">
+    <div class="tray-hint" id="hint1" data-i18n="s1Hint">下から<b>ヒエログリフ</b>を選び、上の<b>音</b>に合わせて並べる。</div>
+    <div class="tray" id="tray1"></div>
+  </div>
+  <div class="stg-foot">
+    <span data-i18n="s1Foot">ヒント:同じ音→同じ絵</span>
+    <button id="bReset1" data-i18n="reset">やり直す</button>
+  </div>
+</section>
+
+<!-- Beat 1 -->
+<section id="beat1" class="scene">
+  <div class="cut-head" data-i18n="b1Head">DISCOVERY I</div>
+  <h2 class="cut-title" data-i18n="b1Title">プトレマイオス。音だ。</h2>
+  <div class="cut-img" aria-hidden="true">𓊪 𓏏 𓍯 𓃭</div>
+  <p class="cut-body" data-i18n="b1Body">7つのヒエログリフが、ギリシア語の7つの<strong>音</strong>と並んだ。<br><br>つまり——少なくとも王名のヒエログリフは、<em>絵</em>ではなく、<em>アルファベット</em>のように<strong>音を表している</strong>。<br><br>でも、それは「外国の名前だから」かもしれない。古代エジプト人が<strong>自分たちの言葉</strong>もこの方法で書いたか、まだ証拠がない。<br><br>もう一つ、<strong>クレオパトラ</strong>のカルトゥーシュ。同じ<em>P・T・O・L</em>がそこにもあるなら——</p>
+  <div class="cut-foot"><button class="t-btn" id="bBeat1Next" data-i18n="b1Next">▶ クレオパトラを試す</button></div>
+</section>
+
+<!-- Stage 2 -->
+<section id="stage2" class="scene">
+  <div class="stg-head">
+    <span data-i18n="s2Head">CARTOUCHE II · ΚΛΕΟΠΑΤΡΑ</span>
+    <span class="stg-prog"><span class="done"></span><span class="now"></span><span></span></span>
+  </div>
+  <div class="stg-greek">ΚΛΥΟΠΑΤΡΑ</div>
+  <div class="stg-roman" data-i18n="s2Roman">K · L · Y · O · P · A · T · R · A — ギリシア語「クレオパトラ」</div>
+  <div class="cart-wrap">
+    <div class="cart" id="cart2"></div>
+  </div>
+  <div class="tray-wrap">
+    <div class="tray-hint" id="hint2" data-i18n="s2Hint">金色は<b>プトレマイオス</b>で見たもの。<br>足りない<b>K・A・R</b>を入れて確かめろ。</div>
+    <div class="tray" id="tray2"></div>
+  </div>
+  <div class="stg-foot">
+    <span data-i18n="s2Foot">同じ音、同じ絵</span>
+    <button id="bReset2" data-i18n="reset">やり直す</button>
+  </div>
+</section>
+
+<!-- Eureka -->
+<section id="eureka" class="scene">
+  <div class="eu-glow"></div>
+  <div class="eu-date" data-i18n="eDate">14 SEPTEMBRE 1822 · PARIS · 12h</div>
+  <div class="eu-figure" id="euFig">🏃</div>
+  <div class="eu-quote">«Je tiens<br>mon affaire!»</div>
+  <div class="eu-trans" data-i18n="eTrans">「やった、つかんだ！」</div>
+  <p class="eu-body" data-i18n="eBody">シャンポリオンは机を蹴って立ち、<strong>兄ジャック＝ジョゼフ</strong>の書斎へ駆け込み、書類を投げつけ、<strong>気を失って倒れた</strong>。<br><br>5日間、彼は動けなかった。立ち上がった彼は、<strong>9月27日</strong>、フランス学士院で『<em>ダシエ氏への手紙</em>』を読み上げる。<br><br>その日、<strong>エジプト学</strong>が生まれた。</p>
+  <div class="cut-foot"><button class="t-btn" id="bEureka" data-i18n="eNext">▶ つづきへ</button></div>
+</section>
+
+<!-- Credits -->
+<section id="credits" class="scene">
+  <div class="cr-title" data-i18n="crTitle">史実</div>
+  <div class="cr-sub">14 SEP 1822 · PARIS</div>
+  <p class="cr-fact" data-i18n="crFact"><b>ジャン＝フランソワ・シャンポリオン</b>(1790–1832)。31歳で解読、41歳で死んだ——エジプトを訪れたのはたった一度。<br><br>鍵は<b>ロゼッタ・ストーン</b>(196 BC、プトレマイオス5世の勅令)。今は大英博物館にある。<br><br>2000年読めなかった文字が、<b>P・T・O・L</b>——たった4つの音から、解け始めた。</p>
+  <div class="cr-actions">
+    <button id="bReplay" data-i18n="replay">▶ もう一度</button>
+    <a href="https://pndshch.github.io/" data-i18n="hub">🏛 Pinda Lab</a>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+// Hieroglyph Unicode for the cartouches Champollion used.
+// Ptolemy: P-T-O-L-M-Y-S -> 𓊪 𓏏 𓍯 𓃭 𓅓 𓇌 𓋴
+// Cleopatra: K-L-Y-O-P-A-T-R-A -> 𓎡 𓃭 𓇋 𓍯 𓊪 𓄿 𓏏 𓂋 𓄿
+const G = {
+  P:'𓊪', T:'𓏏', O:'𓍯', L:'𓃭', M:'𓅓', Y:'𓇌', S:'𓋴',
+  K:'𓎡', I:'𓇋', A:'𓄿', R:'𓂋'
+};
+
+const STAGE1 = ['P','T','O','L','M','Y','S'];
+// stage 2: K-L-Y-O-P-A-T-R-A. Y is essentially the same single-reed Champollion treated as I/Y.
+const STAGE2 = ['K','L','I','O','P','A','T','R','A'];
+// In Cleopatra's name, only P, T, O, L are letters Champollion had locked from Ptolemy.
+// Player needs to place K, I (≈Y), A, R, and a second A (and re-confirm L, O, P, T positions are pre-shown).
+// To keep tap count low: pre-fill P, T, O, L, and the first 'I' (since same shape as Y in Ptolemy).
+// Player places K, A, R, A. (4 taps.)
+const STAGE2_KNOWN = new Set(['P','T','O','L']);  // pre-locked
+const STAGE2_NEW   = ['K','A','R'];               // unique new tiles in tray
+// Note: the second A reuses the same glyph as the first A; since both A's render identically,
+// once the player places the FIRST A correctly, the second A slot accepts the same glyph automatically.
+
+/* ---------- I18N ---------- */
+const I18N = {
+  ja:{
+    tYear:'1822年9月14日 · パリ',
+    tTitle:'ロゼッタ 1822',
+    tSub:'シャンポリオンが<span class="t-emph">ヒエログリフ</span>を解読した、その瞬間を追体験する。<br>3分。',
+    tStart:'▶ はじめる',
+    tCredit:'PINDA LAB · 世界史',
+    iHead:'パリ · 1822年9月14日',
+    iTitle:'14年、解けない石',
+    iBody:'1799年、ナポレオンの兵士が<strong>ナイルの河口</strong>で割れた石を掘り出した。同じ文章が3つの文字で書かれていた——<strong>ギリシア文字、デモティック、そしてヒエログリフ</strong>。<br><br>誰もヒエログリフを<strong>2000年</strong>読めずにいた。みな思い込んでいた——「絵文字だ。象徴だ。意味だけ持つ」。<br><br>あなたは31歳の<em>ジャン＝フランソワ・シャンポリオン</em>。コプト語、アラビア語、ペルシア語を操る。手元には<strong>ロゼッタ・ストーン</strong>の写しと、フィラエ島の<strong>オベリスク</strong>の写し。<br><br>ギリシア文字の<strong>「プトレマイオス」</strong>と、ヒエログリフの<strong>カルトゥーシュ</strong>(王名を囲む楕円)が、たぶん同じ名前を指している——もし、ヒエログリフが<em>音</em>を表すなら。',
+    iNext:'▶ カルトゥーシュを開く',
+    s1Head:'カルトゥーシュ I · ΠΤΟΛΕΜΑΙΟΣ',
+    s1Roman:'P · T · O · L · M · Y · S — ギリシア語「プトレマイオス」',
+    s1Hint:'下から<b>ヒエログリフ</b>を選び、上の<b>音</b>に合わせて並べる。',
+    s1Foot:'ヒント:同じ音→同じ絵',
+    reset:'やり直す',
+    b1Head:'発見 I',
+    b1Title:'プトレマイオス。音だ。',
+    b1Body:'7つのヒエログリフが、ギリシア語の7つの<strong>音</strong>と並んだ。<br><br>つまり——少なくとも王名のヒエログリフは、<em>絵</em>ではなく、<em>アルファベット</em>のように<strong>音を表している</strong>。<br><br>でも、それは「外国の名前だから」かもしれない。古代エジプト人が<strong>自分たちの言葉</strong>もこの方法で書いたか、まだ証拠がない。<br><br>もう一つ、<strong>クレオパトラ</strong>のカルトゥーシュ。同じ<em>P・T・O・L</em>がそこにもあるなら——',
+    b1Next:'▶ クレオパトラを試す',
+    s2Head:'カルトゥーシュ II · ΚΛΕΟΠΑΤΡΑ',
+    s2Roman:'K · L · Y · O · P · A · T · R · A — ギリシア語「クレオパトラ」',
+    s2Hint:'金色は<b>プトレマイオス</b>で見たもの。<br>足りない<b>K・A・R</b>を入れて確かめろ。',
+    s2Foot:'同じ音、同じ絵',
+    eDate:'1822年9月14日 · パリ · 正午',
+    eTrans:'「やった、つかんだ！」',
+    eBody:'シャンポリオンは机を蹴って立ち、<strong>兄ジャック＝ジョゼフ</strong>の書斎へ駆け込み、書類を投げつけ、<strong>気を失って倒れた</strong>。<br><br>5日間、彼は動けなかった。立ち上がった彼は、<strong>9月27日</strong>、フランス学士院で『<em>ダシエ氏への手紙</em>』を読み上げる。<br><br>その日、<strong>エジプト学</strong>が生まれた。',
+    eNext:'▶ つづきへ',
+    crTitle:'史実',
+    crFact:'<b>ジャン＝フランソワ・シャンポリオン</b>(1790–1832)。31歳で解読、41歳で死んだ——エジプトを訪れたのはたった一度。<br><br>鍵は<b>ロゼッタ・ストーン</b>(196 BC、プトレマイオス5世の勅令)。今は大英博物館にある。<br><br>2000年読めなかった文字が、<b>P・T・O・L</b>——たった4つの音から、解け始めた。',
+    replay:'▶ もう一度',
+    hub:'🏛 Pinda Lab',
+    msgPlace:(L)=>`<b>${L}</b> の音にあう絵を選ぶ。`,
+    msgWrong:(L,want)=>`違う。これは <b>${L}</b> ではない。`,
+    msgPick:'並び順は左から右へ。',
+    msgDone1:'7文字、ぴたり。',
+    msgDone2:'クレオパトラ——同じ4つが、ここにもいた。'
+  },
+  en:{
+    tYear:'14 SEPTEMBER 1822 · PARIS',
+    tTitle:'Rosetta 1822',
+    tSub:'Relive the moment Champollion cracked <span class="t-emph">hieroglyphs</span>.<br>Three minutes.',
+    tStart:'▶ BEGIN',
+    tCredit:'PINDA LAB · WORLD HISTORY',
+    iHead:'PARIS · 14 SEP 1822',
+    iTitle:'14 years, an unreadable stone',
+    iBody:'In 1799 Napoleon\'s soldiers dug a broken stone out of <strong>the Nile delta</strong>. The same text in three scripts: <strong>Greek, Demotic, and hieroglyphs</strong>.<br><br>For <strong>2,000 years</strong> nobody could read hieroglyphs. Everyone assumed: pictures. Symbols. Meaning only.<br><br>You are 31-year-old <em>Jean-François Champollion</em>. You speak Coptic, Arabic, Persian. On your desk: a copy of the <strong>Rosetta Stone</strong>, and a copy of an <strong>obelisk</strong> from Philae.<br><br>The Greek <strong>"Ptolemy"</strong> and a hieroglyphic <strong>cartouche</strong> (the oval that wraps royal names) may spell the same word — <em>if</em> hieroglyphs encode <em>sounds</em>.',
+    iNext:'▶ OPEN THE CARTOUCHE',
+    s1Head:'CARTOUCHE I · ΠΤΟΛΕΜΑΙΟΣ',
+    s1Roman:'P · T · O · L · M · Y · S — Greek "Ptolemy"',
+    s1Hint:'Pick a <b>hieroglyph</b> below, drop it under its <b>sound</b>.',
+    s1Foot:'Same sound = same glyph',
+    reset:'reset',
+    b1Head:'FINDING I',
+    b1Title:'Ptolemy. They are sounds.',
+    b1Body:'Seven hieroglyphs lined up with seven <strong>sounds</strong>.<br><br>So — at least for royal names, hieroglyphs aren\'t <em>pictures</em>. They\'re an <em>alphabet</em>, <strong>encoding sound</strong>.<br><br>But maybe that\'s only because Ptolemy is <em>foreign</em>. Did Egyptians write their <strong>own language</strong> this way too?<br><br>One more cartouche. <strong>Cleopatra.</strong> If the same <em>P, T, O, L</em> appear there—',
+    b1Next:'▶ TRY CLEOPATRA',
+    s2Head:'CARTOUCHE II · ΚΛΕΟΠΑΤΡΑ',
+    s2Roman:'K · L · Y · O · P · A · T · R · A — Greek "Cleopatra"',
+    s2Hint:'Gold = glyphs you saw in <b>Ptolemy</b>.<br>Place the missing <b>K · A · R</b>.',
+    s2Foot:'Same sound, same glyph',
+    eDate:'14 SEP 1822 · PARIS · NOON',
+    eTrans:'"I\'ve got it!"',
+    eBody:'Champollion bolted from his desk, ran to his brother <strong>Jacques-Joseph</strong>\'s study, threw down the papers, and <strong>fainted</strong>.<br><br>For five days he couldn\'t move. When he rose, on <strong>September 27</strong>, he read the <em>Lettre à M. Dacier</em> to the Académie.<br><br>That day, <strong>Egyptology</strong> was born.',
+    eNext:'▶ CONTINUE',
+    crTitle:'TRUE STORY',
+    crFact:'<b>Jean-François Champollion</b> (1790–1832). Decoded at 31, dead at 41 — visited Egypt only once.<br><br>The key was the <b>Rosetta Stone</b> (196 BC, decree of Ptolemy V). It now sits in the British Museum.<br><br>A script unread for 2,000 years began to crack from just <b>four sounds: P, T, O, L</b>.',
+    replay:'▶ AGAIN',
+    hub:'🏛 Pinda Lab',
+    msgPlace:(L)=>`Choose the glyph for sound <b>${L}</b>.`,
+    msgWrong:(L,want)=>`No. That isn\'t <b>${L}</b>.`,
+    msgPick:'Order goes left to right.',
+    msgDone1:'Seven sounds. Locked.',
+    msgDone2:'Cleopatra — the same four lived here too.'
+  }
+};
+let LANG = 'ja';
+function applyI18n(){
+  const t = I18N[LANG];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.dataset.i18n;
+    if(t[k]!==undefined) el.innerHTML = t[k];
+  });
+}
+document.getElementById('lJa').onclick = ()=>{LANG='ja';document.getElementById('lJa').classList.add('on');document.getElementById('lEn').classList.remove('on');applyI18n();renderHints();};
+document.getElementById('lEn').onclick = ()=>{LANG='en';document.getElementById('lEn').classList.add('on');document.getElementById('lJa').classList.remove('on');applyI18n();renderHints();};
+
+/* ---------- SCENES ---------- */
+function show(id){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+document.getElementById('bStart').onclick = ()=>show('intro');
+document.getElementById('bIntroNext').onclick = ()=>{ show('stage1'); buildStage1(); };
+document.getElementById('bBeat1Next').onclick = ()=>{ show('stage2'); buildStage2(); };
+document.getElementById('bEureka').onclick = ()=>show('credits');
+document.getElementById('bReplay').onclick = ()=>{
+  // hard reset
+  buildStage1(); buildStage2();
+  show('title');
+  document.getElementById('euFig').classList.remove('fallen');
+  document.getElementById('euFig').textContent='🏃';
+};
+
+/* ---------- STAGE 1 ---------- */
+let pickedTile1 = null;
+
+function buildStage1(){
+  const cart = document.getElementById('cart1');
+  const tray = document.getElementById('tray1');
+  cart.innerHTML = '';
+  tray.innerHTML = '';
+  pickedTile1 = null;
+
+  STAGE1.forEach((L,i)=>{
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.dataset.letter = L;
+    slot.dataset.idx = i;
+    slot.innerHTML = `<span class="slot-label">${L}</span><span class="slot-glyph"></span>`;
+    slot.onclick = ()=>onSlotTap1(slot);
+    cart.appendChild(slot);
+  });
+
+  // tile order: shuffled glyphs of STAGE1
+  const tiles = [...STAGE1].sort(()=>Math.random()-0.5);
+  tiles.forEach(L=>{
+    const tile = document.createElement('button');
+    tile.className = 'tile';
+    tile.dataset.letter = L;
+    tile.textContent = G[L];
+    tile.onclick = ()=>onTileTap1(tile);
+    tray.appendChild(tile);
+  });
+
+  setHint1(I18N[LANG].msgPick);
+  // highlight first slot as target
+  cart.querySelector('.slot').classList.add('target');
+}
+
+function setHint1(html){ document.getElementById('hint1').innerHTML = html; }
+function setHint2(html){ document.getElementById('hint2').innerHTML = html; }
+
+function onTileTap1(tile){
+  if(tile.classList.contains('placed')) return;
+  document.querySelectorAll('#tray1 .tile.picked').forEach(t=>t.classList.remove('picked'));
+  tile.classList.add('picked');
+  pickedTile1 = tile;
+  const L = tile.dataset.letter;
+  setHint1(I18N[LANG].msgPlace(L));
+}
+
+function onSlotTap1(slot){
+  if(!pickedTile1) return;
+  const want = slot.dataset.letter;
+  const have = pickedTile1.dataset.letter;
+  if(slot.classList.contains('locked')) return;
+  if(want !== have){
+    slot.classList.add('shake');
+    setTimeout(()=>slot.classList.remove('shake'),320);
+    setHint1(I18N[LANG].msgWrong(have));
+    return;
+  }
+  // place
+  slot.querySelector('.slot-glyph').textContent = G[want];
+  slot.classList.remove('target');
+  slot.classList.add('locked');
+  pickedTile1.classList.add('placed');
+  pickedTile1 = null;
+  // next target
+  const next = [...document.querySelectorAll('#cart1 .slot')].find(s=>!s.classList.contains('locked'));
+  if(next){
+    next.classList.add('target');
+    setHint1(I18N[LANG].msgPick);
+  } else {
+    completeStage1();
+  }
+}
+
+function completeStage1(){
+  document.getElementById('cart1').classList.add('celebrate');
+  setHint1('<b>'+I18N[LANG].msgDone1+'</b>');
+  setTimeout(()=>{
+    document.getElementById('cart1').classList.remove('celebrate');
+    show('beat1');
+  }, 1400);
+}
+
+document.getElementById('bReset1').onclick = buildStage1;
+
+/* ---------- STAGE 2 ---------- */
+let pickedTile2 = null;
+
+function buildStage2(){
+  const cart = document.getElementById('cart2');
+  const tray = document.getElementById('tray2');
+  cart.innerHTML = '';
+  tray.innerHTML = '';
+  pickedTile2 = null;
+
+  STAGE2.forEach((L,i)=>{
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.dataset.letter = L;
+    slot.dataset.idx = i;
+    slot.innerHTML = `<span class="slot-label">${L}</span><span class="slot-glyph"></span>`;
+    // pre-fill known letters from Ptolemy + the I (which is 'Y'-ish, same shape Champollion equated)
+    if(STAGE2_KNOWN.has(L) || L==='I'){
+      slot.querySelector('.slot-glyph').textContent = G[L];
+      slot.classList.add('locked','known');
+    } else {
+      slot.onclick = ()=>onSlotTap2(slot);
+    }
+    cart.appendChild(slot);
+  });
+
+  // tray: 3 tiles for K, A, R (first instance only — when player places A the first time,
+  // remaining empty A slot accepts same glyph automatically by replacement logic? no —
+  // we add 4 tiles total: K, A, R, A so they each get placed.)
+  const tiles = ['K','A','R','A'].sort(()=>Math.random()-0.5);
+  tiles.forEach((L)=>{
+    const tile = document.createElement('button');
+    tile.className = 'tile';
+    tile.dataset.letter = L;
+    tile.textContent = G[L];
+    tile.onclick = ()=>onTileTap2(tile);
+    tray.appendChild(tile);
+  });
+
+  // first empty target
+  const first = cart.querySelector('.slot:not(.locked)');
+  if(first) first.classList.add('target');
+}
+
+function onTileTap2(tile){
+  if(tile.classList.contains('placed')) return;
+  document.querySelectorAll('#tray2 .tile.picked').forEach(t=>t.classList.remove('picked'));
+  tile.classList.add('picked');
+  pickedTile2 = tile;
+  const L = tile.dataset.letter;
+  setHint2(I18N[LANG].msgPlace(L));
+}
+
+function onSlotTap2(slot){
+  if(!pickedTile2) return;
+  if(slot.classList.contains('locked')) return;
+  const want = slot.dataset.letter;
+  const have = pickedTile2.dataset.letter;
+  if(want !== have){
+    slot.classList.add('shake');
+    setTimeout(()=>slot.classList.remove('shake'),320);
+    setHint2(I18N[LANG].msgWrong(have));
+    return;
+  }
+  slot.querySelector('.slot-glyph').textContent = G[want];
+  slot.classList.remove('target');
+  slot.classList.add('locked');
+  pickedTile2.classList.add('placed');
+  pickedTile2 = null;
+  const next = [...document.querySelectorAll('#cart2 .slot')].find(s=>!s.classList.contains('locked'));
+  if(next){
+    next.classList.add('target');
+  } else {
+    completeStage2();
+  }
+}
+
+function completeStage2(){
+  document.getElementById('cart2').classList.add('celebrate');
+  setHint2('<b>'+I18N[LANG].msgDone2+'</b>');
+  setTimeout(()=>{
+    document.getElementById('cart2').classList.remove('celebrate');
+    show('eureka');
+    // run animation
+    setTimeout(()=>{
+      const fig = document.getElementById('euFig');
+      fig.classList.add('fallen');
+      fig.textContent = '😵';
+    }, 2200);
+  }, 1400);
+}
+
+document.getElementById('bReset2').onclick = buildStage2;
+
+/* ---------- HINTS RE-RENDER ---------- */
+function renderHints(){
+  // Re-set the static hints when language switches
+  if(document.getElementById('hint1').innerHTML.includes('<b>')) {
+    // probably mid-game; leave dynamic msg alone
+  } else {
+    document.getElementById('hint1').innerHTML = I18N[LANG].s1Hint;
+  }
+  document.getElementById('hint2').innerHTML = I18N[LANG].s2Hint;
+}
+
+/* ---------- INIT ---------- */
+applyI18n();
+buildStage1();
+buildStage2();
+</script>
+</body>
+</html>
